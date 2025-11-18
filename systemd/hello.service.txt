@@ -1,0 +1,13 @@
+# /etc/systemd/system/hello.service
+[Unit]
+Description=Пример «Hello» сервиса
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/bash -c 'while true; do echo Hello; sleep 5; done'
+Restart=always
+CPUQuota=30%          # Ограничение по CPU (в % от одного ядра)
+MemoryMax=100M        # Ограничение по памяти (опционально)
+
+[Install]
+WantedBy=multi-user.target

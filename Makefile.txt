@@ -1,0 +1,22 @@
+# Makefile – сборка всех C‑программ
+
+CC    := gcc
+CFLAGS:= -Wall -Wextra -O2 -g
+BINDIR:= ./bin
+
+SRCS  := $(wildcard src/*.c)
+OBJS  := $(SRCS:src/%.c=$(BINDIR)/%)
+TARGETS := $(OBJS)
+
+.PHONY: all clean
+
+all: $(TARGETS)
+
+$(BINDIR)/%: src/%.c | $(BINDIR)
+	$(CC) $(CFLAGS) $< -o $@
+
+$(BINDIR):
+	mkdir -p $(BINDIR)
+
+clean:
+	rm -rf $(BINDIR) outputs
