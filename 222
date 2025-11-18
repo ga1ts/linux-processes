@@ -1,22 +1,8 @@
-admin@ubuntu:~/scripts/linux-processes$ make
-mkdir -p ./bin
-gcc -Wall -Wextra -O2 -g src/fork_exec.c -o bin/fork_exec
-gcc -Wall -Wextra -O2 -g src/signal_handler.c -o bin/signal_handler
+Compiling src/signal_handler.c → bin/signal_handler
+gcc -Wall -Wextra -O2 -g -Werror    src/signal_handler.c -o bin/signal_handler
 src/signal_handler.c: In function ‘handler’:
-src/signal_handler.c:12:31: warning: implicit declaration of function ‘strlen’ [-Wimplicit-function-declaration]
-   12 |     write(STDOUT_FILENO, msg, strlen(msg));
-      |                               ^~~~~~
-src/signal_handler.c:9:1: note: include ‘<string.h>’ or provide a declaration of ‘strlen’
-    8 | #include <stdlib.h>
-  +++ |+#include <string.h>
-    9 | 
-src/signal_handler.c:12:31: warning: incompatible implicit declaration of built-in function ‘strlen’ [-Wbuiltin-declaration-mismatch]
-   12 |     write(STDOUT_FILENO, msg, strlen(msg));
-      |                               ^~~~~~
-src/signal_handler.c:12:31: note: include ‘<string.h>’ or provide a declaration of ‘strlen’
-src/signal_handler.c:10:25: warning: unused parameter ‘sig’ [-Wunused-parameter]
-   10 | static void handler(int sig) {
-      |                     ~~~~^~~
-src/signal_handler.c:12:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
-   12 |     write(STDOUT_FILENO, msg, strlen(msg));
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/signal_handler.c:29:9: error: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   29 |         write(STDERR_FILENO, err, strlen(err));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:15: bin/signal_handler] Error 
