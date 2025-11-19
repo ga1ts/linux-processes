@@ -1,8 +1,17 @@
-Compiling src/signal_handler.c → bin/signal_handler
-gcc -Wall -Wextra -O2 -g -Werror    src/signal_handler.c -o bin/signal_handler
-src/signal_handler.c: In function ‘handler’:
-src/signal_handler.c:29:9: error: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
-   29 |         write(STDERR_FILENO, err, strlen(err));
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-cc1: all warnings being treated as errors
-make: *** [Makefile:15: bin/signal_handler] Error 
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+
+int main() {
+    pid_t child_pid = fork(); // Создаем дочерний процесс
+
+    if (child_pid == 0) {
+        // Дочерний процесс немедленно завершается
+        exit(0);
+    } else {
+        // Родительский процесс продолжает работу, но не вызывает wait()
+        sleep(30); // Ждет 30 секунд (в это время дочерний процесс становится зомби)
+    }
+
+    return 0;
+}
